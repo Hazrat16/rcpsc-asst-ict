@@ -8,6 +8,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply saved theme (or the device theme) before the page paints, to avoid a flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('rcpsc-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
   <header class="top">
@@ -22,6 +33,7 @@
       <button data-view="list" class="active">প্রশ্নোত্তর</button>
       <button data-view="quiz">MCQ কুইজ</button>
       <button data-view="plan">পরিকল্পনা ও কৌশল</button>
+      <button type="button" class="theme-toggle" id="themeToggle"></button>
     </nav>
   </header>
 

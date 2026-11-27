@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #f6f7f9;
   --card: #ffffff;
   --text: #1d2330;
@@ -21,29 +22,28 @@
   --teaching: #4d7c0f;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12151b;
-    --card: #1b1f27;
-    --text: #e6e9ef;
-    --muted: #9aa3b2;
-    --line: #2c323d;
-    --accent: #5cc4a6;
-    --accent-soft: #1d3530;
-    --good: #4ccb83;
-    --good-soft: #17301f;
-    --bad: #ef7a6b;
-    --bad-soft: #3a1d1a;
-    --code-bg: #232833;
-    --shadow: none;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #12151b;
+  --card: #1b1f27;
+  --text: #e6e9ef;
+  --muted: #9aa3b2;
+  --line: #2c323d;
+  --accent: #5cc4a6;
+  --accent-soft: #1d3530;
+  --good: #4ccb83;
+  --good-soft: #17301f;
+  --bad: #ef7a6b;
+  --bad-soft: #3a1d1a;
+  --code-bg: #232833;
+  --shadow: none;
 
-    --ict: #7aa5ff;
-    --bangla: #f0a755;
-    --english: #b69bff;
-    --math: #4fd1c2;
-    --gk: #f47bb0;
-    --teaching: #a3d65c;
-  }
+  --ict: #7aa5ff;
+  --bangla: #f0a755;
+  --english: #b69bff;
+  --math: #4fd1c2;
+  --gk: #f47bb0;
+  --teaching: #a3d65c;
 }
 
 * { box-sizing: border-box; }
@@ -95,7 +95,20 @@ a { color: var(--accent); }
 .countdown b { font-size: 1.5rem; display: block; }
 .countdown small { font-weight: 500; font-size: .78rem; }
 
-.views { display: flex; gap: 4px; padding-bottom: 0; }
+.views { display: flex; gap: 4px; padding-bottom: 0; align-items: center; }
+.theme-toggle {
+  margin-left: auto;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  background: var(--code-bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 12px;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--accent); }
 .views button {
   font: inherit;
   font-weight: 600;
@@ -142,8 +155,8 @@ main { padding-top: 16px; padding-bottom: 32px; }
   cursor: pointer;
 }
 .chips button .n { color: var(--muted); font-size: .8rem; margin-left: 4px; }
-.chips button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-.chips button.active .n { color: rgba(255,255,255,.8); }
+.chips button.active { background: var(--accent); border-color: var(--accent); color: var(--card); }
+.chips button.active .n { color: var(--card); opacity: .8; }
 
 .toolbar {
   display: flex;
@@ -181,7 +194,7 @@ main { padding-top: 16px; padding-bottom: 32px; }
   font: inherit;
   font-weight: 600;
   background: var(--accent);
-  color: #fff;
+  color: var(--card);
   border: 1px solid var(--accent);
   border-radius: 8px;
   padding: 6px 16px;

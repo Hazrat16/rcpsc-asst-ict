@@ -201,8 +201,24 @@
     }
   });
 
+  // ---------- theme ----------
+  var themeBtn = $('#themeToggle');
+  function renderThemeBtn() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? '☀ লাইট মোড' : '☾ ডার্ক মোড';
+    themeBtn.title = dark ? 'লাইট মোডে যান' : 'ডার্ক মোডে যান';
+  }
+  themeBtn.addEventListener('click', function () {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('rcpsc-theme', next); } catch (e) { /* ignore */ }
+    renderThemeBtn();
+  });
+  renderThemeBtn();
+
   document.querySelector('#viewNav').addEventListener('click', function (e) {
     var b = e.target.closest('button');
+    if (b === themeBtn) return;
     if (b) showView(b.dataset.view);
   });
 
