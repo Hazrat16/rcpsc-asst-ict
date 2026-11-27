@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>সহকারী শিক্ষক (আইসিটি) — লিখিত পরীক্ষা প্রস্তুতি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="brand">
+        <h1>সহকারী শিক্ষক (আইসিটি) — লিখিত পরীক্ষা প্রস্তুতি</h1>
+        <p>রাজেন্দ্রপুর ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ · বাংলা ভার্সন · লিখিত পরীক্ষা: ০৫ ডিসেম্বর ২০২৬ (শনিবার), সকাল ০৯:৩০</p>
+      </div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+    </div>
+    <nav class="wrap views" id="viewNav">
+      <button data-view="list" class="active">প্রশ্নোত্তর</button>
+      <button data-view="quiz">MCQ কুইজ</button>
+      <button data-view="plan">পরিকল্পনা ও কৌশল</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- ===== প্রশ্নোত্তর ===== -->
+    <section id="view-list">
+      <div class="progress" id="progress"></div>
+      <nav class="chips" id="subjectTabs" aria-label="বিষয়"></nav>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="প্রশ্ন বা উত্তরে খুঁজুন… (যেমন: NAND, সমাস, লাভ)">
+        <div class="seg" id="typeFilter">
+          <button data-type="all" class="active">সব</button>
+          <button data-type="written">লিখিত</button>
+          <button data-type="short">সংক্ষিপ্ত</button>
+          <button data-type="mcq">MCQ</button>
+        </div>
+        <label class="check"><input type="checkbox" id="hideKnown"> আয়ত্ত করা প্রশ্ন লুকান</label>
+        <button class="btn ghost" id="expandAll">সব উত্তর খুলুন</button>
+      </div>
+      <p class="count" id="count"></p>
+      <div id="list" class="list"></div>
+    </section>
+
+    <!-- ===== কুইজ ===== -->
+    <section id="view-quiz" hidden>
+      <div class="panel" id="quizSetup">
+        <h2>MCQ অনুশীলন</h2>
+        <p class="muted">এলোমেলোভাবে প্রশ্ন আসবে। উত্তর বাছাই করলেই সঠিক/ভুল ও ব্যাখ্যা দেখাবে।</p>
+        <div class="row">
+          <label>বিষয়
+            <select id="quizSubject"></select>
+          </label>
+          <label>প্রশ্ন সংখ্যা
+            <select id="quizCount">
+              <option value="10">১০</option>
+              <option value="20" selected>২০</option>
+              <option value="30">৩০</option>
+              <option value="999">সব</option>
+            </select>
+          </label>
+          <button class="btn" id="quizStart">শুরু করুন</button>
+        </div>
+      </div>
+      <div class="panel" id="quizBox" hidden></div>
+    </section>
+
+    <!-- ===== পরিকল্পনা ===== -->
+    <section id="view-plan" hidden>
+      <div class="panel">
+        <h2>পরীক্ষার তথ্য (বিজ্ঞপ্তি অনুযায়ী)</h2>
+        <ul>
+          <li><b>পদ:</b> সহকারী শিক্ষক (আইসিটি), বাংলা ভার্সন — ১১তম গ্রেড</li>
+          <li><b>লিখিত পরীক্ষা:</b> ০৫ ডিসেম্বর ২০২৬ (শনিবার), সকাল ০৯:৩০</li>
+          <li><b>প্রবেশপত্র:</b> <a href="https://www.rcpsc.edu.bd" target="_blank" rel="noopener">www.rcpsc.edu.bd</a> থেকে ডাউনলোড করে প্রিন্ট করে রাখুন (২ কপি)।</li>
+          <li><b>হেল্প ডেস্ক:</b> ০১৯১৫-৬৯৪৫৮৪, ০১৭৬১-২৮১৯৭৮, ০১৭৬৯-০৩৮০১৯</li>
+          <li>যাতায়াতের টিএ/ডিএ দেওয়া হবে না — রাজেন্দ্রপুর সেনানিবাসে পৌঁছাতে আগের দিনেই রুট ঠিক করে রাখুন।</li>
+        </ul>
+        <p class="note">বিজ্ঞপ্তিতে মানবণ্টন দেওয়া নেই। আপনার পাওয়া তথ্যমতে পরীক্ষা লিখিত, বেশিরভাগ নম্বর সৃজনশীল/লিখিত প্রশ্নে, এবং বাংলা, ইংরেজি ও গণিত থাকবে। ক্যান্টনমেন্ট প্রতিষ্ঠানের নিয়োগে সাধারণত বিষয়ভিত্তিক (আইসিটি) অংশের নম্বর সবচেয়ে বেশি থাকে। নিচের ভাগটি <b>অনুমানভিত্তিক</b>, শুধু প্রস্তুতির অগ্রাধিকার ঠিক করতে।</p>
+        <table class="t">
+          <tr><th>অংশ</th><th>সম্ভাব্য গুরুত্ব</th><th>কী লিখতে হতে পারে</th></tr>
+          <tr><td>আইসিটি (বিষয়ভিত্তিক)</td><td>সবচেয়ে বেশি (~৪০–৫০%)</td><td>সংজ্ঞা, পার্থক্য, সংখ্যা রূপান্তর, বুলিয়ান সরলীকরণ, লজিক সার্কিট, HTML কোড, C প্রোগ্রাম, SQL</td></tr>
+          <tr><td>বাংলা</td><td>~১০–১৫%</td><td>সন্ধি, সমাস, বানান ও বাক্য শুদ্ধি, বাগধারা, ভাবসম্প্রসারণ, পত্র, সাহিত্য</td></tr>
+          <tr><td>English</td><td>~১০–১৫%</td><td>Correction, transformation, voice, narration, translation, letter/paragraph</td></tr>
+          <tr><td>গণিত</td><td>~১০–১৫%</td><td>শতকরা, লাভ-ক্ষতি, সুদ, অনুপাত, গড়, কাজ-সময়, বীজগণিত, জ্যামিতি</td></tr>
+          <tr><td>শিক্ষণ পদ্ধতি</td><td>লিখিত/মৌখিক</td><td>পাঠ পরিকল্পনা, ব্লুমের শ্রেণিবিন্যাস, সৃজনশীল প্রশ্ন, শ্রেণি ব্যবস্থাপনা</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>শেষ ১০ দিনের পরিকল্পনা</h2>
+        <table class="t plan">
+          <tr><th>তারিখ</th><th>যা পড়বেন</th></tr>
+          <tr><td>২৬ নভেম্বর</td><td>আইসিটি অধ্যায় ৩: সংখ্যা পদ্ধতি, কোড, বুলিয়ান অ্যালজেবরা, লজিক গেট, অ্যাডার</td></tr>
+          <tr><td>২৭ নভেম্বর</td><td>আইসিটি অধ্যায় ৫: অ্যালগরিদম, ফ্লোচার্ট, C প্রোগ্রাম (খাতায় হাতে লিখে অনুশীলন)</td></tr>
+          <tr><td>২৮ নভেম্বর</td><td>আইসিটি অধ্যায় ৪ (HTML) ও ৬ (ডেটাবেজ, SQL)</td></tr>
+          <tr><td>২৯ নভেম্বর</td><td>আইসিটি অধ্যায় ১ ও ২ + কম্পিউটারের মৌলিক বিষয় + আইসিটি MCQ কুইজ</td></tr>
+          <tr><td>৩০ নভেম্বর</td><td>গণিত: সবগুলো সমাধান নিজে খাতায় করুন, তারপর মিলিয়ে নিন</td></tr>
+          <tr><td>০১ ডিসেম্বর</td><td>বাংলা: ব্যাকরণ + সাহিত্য + ভাবসম্প্রসারণ ও পত্র লেখা</td></tr>
+          <tr><td>০২ ডিসেম্বর</td><td>English: correction, transformation, translation + একটি letter/paragraph লিখুন</td></tr>
+          <tr><td>০৩ ডিসেম্বর</td><td>গণিত ও English এর দুর্বল অংশ আবার অনুশীলন + আইসিটি C প্রোগ্রাম ও HTML কোড হাতে লিখে রিভিশন</td></tr>
+          <tr><td>০৪ ডিসেম্বর</td><td>শিক্ষণ পদ্ধতি + পুরো রিভিশন (“আয়ত্ত করা হয়নি” প্রশ্নগুলো) + সব বিষয়ের কুইজ। প্রবেশপত্র, কলম, পেনসিল, স্কেল, ক্যালকুলেটর নেওয়া যাবে কিনা জেনে নিন। তাড়াতাড়ি ঘুমান।</td></tr>
+          <tr><td>০৫ ডিসেম্বর</td><td>পরীক্ষা — অন্তত ৪৫ মিনিট আগে কেন্দ্রে পৌঁছান।</td></tr>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>লিখিত পরীক্ষায় বেশি নম্বর পাওয়ার কৌশল</h2>
+        <ol>
+          <li><b>প্রথম ৫ মিনিট পুরো প্রশ্ন পড়ুন</b> এবং নম্বর অনুযায়ী সময় ভাগ করুন (মোটামুটি ১ নম্বর ≈ ১ মিনিট)।</li>
+          <li><b>যেটা সবচেয়ে ভালো পারেন সেটা আগে লিখুন</b> — আইসিটি অংশ দিয়ে শুরু করা ভালো।</li>
+          <li><b>সংজ্ঞা → ব্যাখ্যা → উদাহরণ/চিত্র → উপসংহার</b> — এই কাঠামো বেশি নম্বর আনে।</li>
+          <li><b>চিত্র ও টেবিল দিন:</b> লজিক গেট, টপোলজি, ফ্লোচার্ট, ট্রুথ টেবিল, পার্থক্য-টেবিল পরীক্ষককে দ্রুত বোঝায়।</li>
+          <li><b>প্রোগ্রাম/কোডে</b> হেডার ফাইল, সেমিকোলন, ব্র্যাকেট ঠিক রাখুন; পাশে এক লাইনে কোডের কাজ লিখুন।</li>
+          <li><b>গণিতে</b> শুধু উত্তর নয়, ধাপগুলো লিখুন — ধাপে নম্বর থাকে। শেষে উত্তর বক্স করুন।</li>
+          <li><b>হাতের লেখা ও মার্জিন</b> পরিষ্কার রাখুন, গুরুত্বপূর্ণ শব্দ আন্ডারলাইন করুন।</li>
+          <li><b>কোনো প্রশ্ন খালি রাখবেন না</b> — অল্প হলেও প্রাসঙ্গিক কিছু লিখুন।</li>
+          <li><b>শেষ ৫ মিনিট</b> রোল নম্বর, প্রশ্ন নম্বর ও বানান মিলিয়ে নিন।</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>সব প্রশ্ন ও উত্তর অনুশীলনের জন্য তৈরি। আপনার “আয়ত্ত করেছি” চিহ্ন এই ব্রাউজারেই সংরক্ষিত থাকে।</p>
+  </footer>
+
+  <script src="data/_base.js"></script>
+  <script src="data/ict.js"></script>
+  <script src="data/bangla.js"></script>
+  <script src="data/english.js"></script>
+  <script src="data/math.js"></script>
+  <script src="data/teaching.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
