@@ -49,7 +49,7 @@
     try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(known))); } catch (e) { /* ignore */ }
   }
 
-  var state = { subject: 'all', type: 'all', q: '', hideKnown: false, expandAll: false };
+  var state = { subject: 'all', topic: 'all', src: 'all', type: 'all', q: '', hideKnown: false, expandAll: false };
 
   // ---------- countdown ----------
   function renderCountdown() {
@@ -93,11 +93,27 @@
     }).join('');
   }
 
+  // ---------- topic filter ----------
+  function renderTopics() {
+    var counts = {};
+    DATA.forEach(function (x) {
+      if (state.subject === 'all' || x.s === state.subject) counts[x.topic] = (counts[x.topic] || 0) + 1;
+    });
+    var topics = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b, 'bn'); });
+    if (topics.indexOf(state.topic) === -1) state.topic = 'all';
+    $('#topicFilter').innerHTML = '<option value="all">সব টপিক</option>' + topics.map(function (t) {
+      return '<option value="' + esc(t) + '"' + (t === state.topic ? ' selected' : '') + '>' +
+        esc(t) + ' (' + bn(counts[t]) + ')</option>';
+    }).join('');
+  }
+
   // ---------- list ----------
   function filtered() {
     var q = state.q.trim().toLowerCase();
     return DATA.filter(function (x) {
       return (state.subject === 'all' || x.s === state.subject) &&
+        (state.topic === 'all' || x.topic === state.topic) &&
+        (state.src === 'all' || (x.src || 'core') === state.src) &&
         (state.type === 'all' || x.t === state.type) &&
         (!state.hideKnown || !known.has(x.id)) &&
         (!q || x._text.indexOf(q) !== -1);
@@ -124,6 +140,7 @@
       '<div class="meta"><span class="tag subj">' + SUBJ_NAME[x.s] + '</span>' +
       '<span class="tag">' + esc(x.topic) + '</span>' +
       '<span class="tag type-' + x.t + '">' + TYPE_LABEL[x.t] + '</span>' +
+      (x.src ? '<span class="tag src">' + esc(x.src) + '</span>' : '') +
       (x.verify ? '<span class="tag warn">যাচাই করুন</span>' : '') + '</div>' +
       '<h3 class="q"><span class="num">' + bn(i + 1) + '.</span>' + x.q + '</h3>' +
       opts +
@@ -152,15 +169,17 @@
     $('#expandAll').textContent = state.expandAll ? 'সব উত্তর লুকান' : 'সব উত্তর খুলুন';
   }
 
-  function refreshAll() { renderTabs(); renderList(); renderProgress(); }
+  function refreshAll() { renderTabs(); renderTopics(); renderList(); renderProgress(); }
 
   // ---------- list events ----------
   $('#subjectTabs').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
     state.subject = b.dataset.s;
-    renderTabs(); renderList();
+    renderTabs(); renderTopics(); renderList();
   });
+  $('#topicFilter').addEventListener('change', function (e) { state.topic = e.target.value; renderList(); });
+  $('#srcFilter').addEventListener('change', function (e) { state.src = e.target.value; renderList(); });
   $('#typeFilter').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;

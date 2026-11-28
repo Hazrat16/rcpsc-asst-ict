@@ -50,6 +50,13 @@
           <button data-type="short">সংক্ষিপ্ত</button>
           <button data-type="mcq">MCQ</button>
         </div>
+        <select id="topicFilter" aria-label="টপিক"></select>
+        <select id="srcFilter" aria-label="উৎস">
+          <option value="all">সব উৎস</option>
+          <option value="BCS টপিক">BCS টপিক</option>
+          <option value="HSC বই">HSC বই</option>
+          <option value="core">মূল প্রশ্নসেট</option>
+        </select>
         <label class="check"><input type="checkbox" id="hideKnown"> আয়ত্ত করা প্রশ্ন লুকান</label>
         <button class="btn ghost" id="expandAll">সব উত্তর খুলুন</button>
       </div>
@@ -146,6 +153,11 @@
   <script src="data/english.js"></script>
   <script src="data/math.js"></script>
   <script src="data/teaching.js"></script>
+  <!-- নতুন ফাইলগুলো শেষে লোড হয়, যাতে আগের প্রশ্নের ID (আয়ত্ত করা চিহ্ন) না বদলায় -->
+  <script src="data/ict-hsc.js"></script>
+  <script src="data/bangla-bcs.js"></script>
+  <script src="data/english-bcs.js"></script>
+  <script src="data/math-bcs.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
